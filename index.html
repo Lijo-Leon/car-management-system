@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car World Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 min-h-screen flex items-center justify-center">
+  <div class="container max-w-6xl mx-auto p-6">
+    <h1 class="text-blue-400 text-5xl font-bold text-center mb-12">CAR WORLD</h1>
+
+    <div class="grid md:grid-cols-3 gap-8">
+
+
+      <!-- Store -->
+      <div class="bg-gray-800 border border-gray-700 rounded-2xl shadow-lg p-6">
+        <h2 class="text-white text-2xl font-semibold mb-6 text-center">Enter Car Details</h2>
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Car Brand</label>
+            <input type="text" id="brand" placeholder="Car Brand"
+              class="w-full p-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Price</label>
+            <input type="text" id="price" placeholder="Price"
+              class="w-full p-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Key</label>
+            <input type="text" id="keys" placeholder="Unique Key"
+              class="w-full p-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-blue-500">
+          </div>
+        </form>
+        <button onclick="store()"
+          class="w-full mt-6 py-2 rounded-lg border border-green-500 text-green-400 hover:bg-green-500 hover:text-black transition">
+          Store Record
+        </button>
+      </div>
+
+      <!-- Retrieve -->
+      <div class="bg-gray-800 border border-gray-700 rounded-2xl shadow-lg p-6">
+        <h2 class="text-white text-2xl font-semibold mb-6 text-center">Retrieve Car Details</h2>
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Key</label>
+            <input type="text" id="retrieveKey" placeholder="Enter Key"
+              class="w-full p-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-blue-500">
+          </div>
+        </form>
+        <button onclick="retrieve()"
+          class="w-full mt-6 py-2 rounded-lg border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-black transition">
+          Retrieve Record
+        </button>
+        <div id="display" class="mt-5 text-gray-200"></div>
+      </div>
+
+
+      <!-- Delete -->
+      <div class="bg-gray-800 border border-gray-700 rounded-2xl shadow-lg p-6">
+        <h2 class="text-white text-2xl font-semibold mb-6 text-center">Delete Car Details</h2>
+        <form class="space-y-4">
+          <div>
+            <label class="block text-sm text-gray-300 mb-1">Key</label>
+            <input type="text" id="deleteKey" placeholder="Enter Key"
+              class="w-full p-2 rounded-lg bg-gray-700 text-white border border-gray-600 focus:ring-2 focus:ring-blue-500">
+          </div>
+        </form>
+        <button onclick="deleteRecord()"
+          class="w-full mt-6 py-2 rounded-lg border border-red-500 text-red-400 hover:bg-red-500 hover:text-black transition">
+          Delete Record
+        </button>
+      </div>
+    </div>
+
+    <!-- Clear -->
+    <div class="mt-10 text-center">
+      <button onclick="clearRecord()"
+        class="px-6 py-2 rounded-lg border border-gray-500 text-gray-400 hover:bg-gray-400 hover:text-black transition">
+        Clear All Records
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function store() {
+      let carDetails = {
+        carBrand: document.getElementById("brand").value,
+        carPrice: document.getElementById("price").value,
+        carKey: document.getElementById("keys").value
+      };
+      if (carDetails.carBrand == "" || carDetails.carPrice == "" || carDetails.carKey == "") {
+        alert("Please fill all fields!");
+        return;
+      }
+      localStorage.setItem(carDetails.carKey, JSON.stringify(carDetails));
+      alert("Car details stored successfully!");
+    }
+
+    function retrieve() {
+      let key = document.getElementById("retrieveKey").value;
+      let storedData = JSON.parse(localStorage.getItem(key));
+      let show = document.getElementById("display");
+
+      if (storedData) {
+        show.innerHTML = `
+          <div class="bg-gray-700 rounded-lg p-4 space-y-2">
+            <p><span class="font-semibold">Brand:</span> ${storedData.carBrand}</p>
+            <p><span class="font-semibold">Price:</span> ${storedData.carPrice}</p>
+            <p><span class="font-semibold">Key:</span> ${storedData.carKey}</p>
+          </div>`;
+      } else {
+        alert("No record found for the entered key!");
+        show.innerHTML = "";
+      }
+    }
+
+    function deleteRecord() {
+      let key = document.getElementById("deleteKey").value;
+      if (localStorage.getItem(key)) {
+        localStorage.removeItem(key);
+        alert("Record deleted successfully!");
+      } else {
+        alert("No record found for the entered key!");
+      }
+    }
+
+    function clearRecord() {
+      localStorage.clear();
+      alert("All records cleared!");
+    }
+  </script>
+</body>
+
+</html>
